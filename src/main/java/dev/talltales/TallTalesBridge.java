@@ -1,6 +1,8 @@
 package dev.talltales;
 
 import com.mojang.logging.LogUtils;
+import dev.talltales.network.ChatPayloads;
+import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
@@ -24,7 +26,12 @@ public class TallTalesBridge {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public TallTalesBridge(IEventBus modEventBus, ModContainer modContainer) {
+        modEventBus.addListener(ChatPayloads::register);
         modContainer.registerConfig(ModConfig.Type.COMMON, BridgeConfig.SPEC);
         LOGGER.info("TallTales bridge loaded (slice 1: NPC chat plumbing - work in progress)");
+    }
+
+    public static ResourceLocation id(String path) {
+        return ResourceLocation.fromNamespaceAndPath(MODID, path);
     }
 }
