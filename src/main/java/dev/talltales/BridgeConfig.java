@@ -11,7 +11,8 @@ public final class BridgeConfig {
 
     public static final ModConfigSpec.ConfigValue<String> SERVER_URL = BUILDER
             .comment("Base URL of the OpenAI-compatible model server (the bridge POSTs to <serverUrl>/v1/chat/completions)")
-            .define("serverUrl", "http://localhost:8080");
+            .comment("Use 127.0.0.1 rather than localhost: Java does not fall back from an IPv6 ::1 attempt, and local model servers often listen on IPv4 only")
+            .define("serverUrl", "http://127.0.0.1:8080");
 
     public static final ModConfigSpec.ConfigValue<String> MODEL = BUILDER
             .comment("Model id to request completions from")

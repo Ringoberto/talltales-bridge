@@ -115,6 +115,16 @@ public class InnkeeperChatScreen extends Screen {
         return super.keyPressed(keyCode, scanCode, modifiers);
     }
 
+    /**
+     * The panel covers the screen area, so the vanilla world blur and menu
+     * dimming are skipped entirely. Leaving them on would run them through
+     * {@code super.render()} - i.e. over the top of the transcript - which
+     * washes the text out and drags the blurred world into the panel.
+     */
+    @Override
+    public void renderBackground(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
+    }
+
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
         int left = (width - WIDTH) / 2;
