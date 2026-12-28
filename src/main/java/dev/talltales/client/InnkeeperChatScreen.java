@@ -134,12 +134,18 @@ public class InnkeeperChatScreen extends Screen {
         guiGraphics.drawCenteredString(font, title, left + WIDTH / 2, top + 8, COLOR_TITLE);
 
         // Transcript: wrap every stored line, keep only the newest that fit.
+        // The "thinks" line joins the same bottom-aligned list, so no text
+        // ever lands on the input box; the area stops short of it too.
+        List<Line> lines = new ArrayList<>(transcript);
+        if (pending) {
+            lines.add(new Line("(the innkeeper thinks...)", COLOR_HINT));
+        }
         int transcriptTop = top + 22;
-        int transcriptBottom = top + HEIGHT - 34;
+        int transcriptBottom = top + HEIGHT - 40;
         int maxLines = Math.max(0, (transcriptBottom - transcriptTop) / LINE_HEIGHT);
         List<Line> visible = new ArrayList<>();
         int count = 0;
-        for (Line line : transcript) {
+        for (Line line : lines) {
             List<String> pieces = wrap(line.text(), WIDTH - 20);
             if (count + pieces.size() > maxLines) {
                 continue; // older lines scroll off the top first
@@ -153,10 +159,6 @@ public class InnkeeperChatScreen extends Screen {
         for (Line line : visible) {
             guiGraphics.drawString(font, Component.literal(line.text()), left + 10, y, line.color());
             y += LINE_HEIGHT;
-        }
-        if (pending) {
-            guiGraphics.drawString(font, Component.literal("(the innkeeper thinks...)"),
-                    left + 10, transcriptBottom, COLOR_HINT);
         }
 
         guiGraphics.drawString(font, Component.literal("Enter to speak, Esc to leave"),
